@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 340" fill="#eaca90">
+  <defs>
+    <linearGradient id="fade"><stop stop-color="white" stop-opacity="0"/><stop offset=".45" stop-color="white" stop-opacity=".55"/><stop offset="1" stop-color="white"/></linearGradient>
+    <mask id="opacity"><rect width="760" height="340" fill="url(#fade)"/></mask>
+    <path id="line" d="M-5 138C212 112 277 317 526 234S690 52 795 30"/>
+    <g id="note"><ellipse rx="9" ry="6" transform="rotate(-24)"/><path d="M7.3 0v-46h1.5V0"/></g>
+  </defs>
+  <g mask="url(#opacity)" opacity=".42">
+    <g stroke="#eaca90" opacity=".75" fill="none">
+      <use href="#line"/><use href="#line" y="13"/><use href="#line" y="26"/><use href="#line" y="39"/><use href="#line" y="52"/>
+    </g>
+    <use href="#note" transform="translate(200 195) rotate(24)"/>
+    <g transform="translate(298 278) rotate(13)">
+      <use href="#note"/><use href="#note" x="41" y="-20"/><path d="M8-46 50-66v6L8-40Z"/>
+    </g>
+    <use href="#note" transform="translate(438 277) rotate(-8)"/>
+    <use href="#note" transform="translate(554 257) rotate(-23)"/>
+    <g transform="translate(620 212) rotate(-33)">
+      <use href="#note"/><use href="#note" x="41" y="-17"/><path d="M8-46 50-63v6L8-40Z"/>
+    </g>
+    <use href="#note" transform="translate(708 128) rotate(-48)"/>
+  </g>
+</svg>

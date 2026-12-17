@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 56 60" fill="#eac88c">
+ <path id="arm" d="M27 51C9 49 1 36 8 19 10 14 12 9 8 8 5 7 4 11 7 11 3 14 0 9 3 6 8 1 18 7 16 17 14 26 5 39 27 49Z"/>
+ <use href="#arm" transform="translate(56 0) scale(-1 1)"/>
+ <path d="M13 18H43M17 53H39M13 57H43" stroke="#eac88c" stroke-width="2.1"/>
+ <path d="M19 18V38L28 12 38 41H34L28 21 21 41ZM21 34H35"/>
+ <path d="M19 18V39M24 18V43M28 18V45M32 18V43M37 18V39M19 35H37" stroke="#eac88c" stroke-width="1"/>
+ <path d="M28 0Q29 7 35 8 29 9 28 16 27 9 21 8 27 7 28 0M22 48H34V54H22Z"/>
+</svg>
