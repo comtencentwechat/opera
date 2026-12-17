@@ -60,6 +60,8 @@ nav a:hover,nav a[aria-current],.bottom a:hover,.enlarge:hover,.email:hover,.dis
 .scene {left:32%; width:81%; object-position:44% 46%; opacity:0; transition:opacity .7s ease}
 .scene:nth-child(2) {left:22%; width:78%; object-position:55% 40%}
 .scene:nth-child(3) {left:26%; width:76%; object-position:70% 50%}
+.scene:nth-child(4) {left:32%; width:78%; object-position:45% 36%}
+.scene:nth-child(5) {left:31%; width:73%; object-position:50% 30%}
 .scene.active {opacity:1}
 .scenes::after {
   content:"";
@@ -84,7 +86,7 @@ h1 em {font-weight:400; font-size:.88em; margin-right:.045em}
 .counter {gap:1.15em; margin-left:1.1em; font-size:14px; letter-spacing:.06em; color:#ffffffa8; font-variant-numeric:tabular-nums}
 .current {color:white}
 .track {width:clamp(84px,8vw,156px); height:1px; background:#ffffff56}
-.track::before {content:""; display:block; height:2px; width:33.3333%; background:var(--gold); transform:translateX(var(--offset,0)); transition:transform .5s}
+.track::before {content:""; display:block; height:2px; width:20%; background:var(--gold); transform:translateX(var(--offset,0)); transition:transform .5s}
 .enlarge {gap:1em; font:400 clamp(21px,1.7vw,30px) var(--serif); min-height:44px; text-shadow:0 1px 5px #031424}
 .enlarge .icon {width:21px}
 
@@ -95,7 +97,8 @@ h1 em {font-weight:400; font-size:.88em; margin-right:.045em}
 .text-link {margin-top:1.25em; color:var(--ink); border-color:var(--brass)}
 .text-link:hover {color:var(--brass)}
 #about figure {display:flex; flex-direction:column; min-height:100%}
-#about figure img {flex:1; height:0; object-position:46% center}
+#about .photo-link {flex:1; min-height:0}
+#about figure img {position:absolute; inset:0; height:100%; object-position:46% center}
 figcaption {display:flex; align-items:baseline; gap:.7em; margin-top:.6em; font:italic 24px var(--serif); color:var(--ink)}
 figcaption span {font:14px DM,sans-serif; color:var(--text)}
 .section-head {margin-bottom:3em}
@@ -110,16 +113,30 @@ figcaption span {font:14px DM,sans-serif; color:var(--text)}
 #philosophy img {aspect-ratio:1/1; object-position:64% center}
 .statement {font-size:clamp(28px,2.45vw,46px); line-height:1.16; color:var(--gold); letter-spacing:-.025em}
 details {border-top:1px solid var(--line)}
-summary {display:grid; align-items:center; grid-template-columns:12% 1fr 30% 32px; font-size:clamp(32px,3.65vw,66px); list-style:none; padding:.66em 0}
+summary {display:grid; align-items:center; grid-template-columns:15% 8% 1fr 10% 28px; gap:3%; font-size:clamp(32px,3.3vw,60px); list-style:none; padding:.5em 0}
+summary img {aspect-ratio:3/2}
+summary b,summary em {font:inherit}
+summary b small {display:block; margin-top:.4em; color:var(--text)}
+summary > small {justify-self:end}
 summary::-webkit-details-marker {display:none}
 summary::after {content:""; width:26px; height:26px; background:linear-gradient(currentColor,currentColor) center / 100% 1px no-repeat,linear-gradient(currentColor,currentColor) center / 1px 100% no-repeat; transition:transform .25s}
 details[open] summary::after {transform:rotate(45deg)}
 summary span,summary small {font:400 clamp(15px,1.18vw,22px) DM,sans-serif; letter-spacing:0}
 summary span,summary:hover,details[open] summary {color:var(--brass)}
-.entry {display:grid; grid-template-columns:30% auto; margin:0 8% 3em 12%; gap:4%}
-.entry img {margin-top:1.5em}
+.entry {display:grid; grid-template-columns:25% auto; margin:1.5em 8% 2em 0; gap:4%}
+.album {display:grid; grid-template-columns:repeat(4,1fr); gap:clamp(8px,1vw,20px); margin-bottom:3em}
+.album:has(a:nth-child(5)):not(:has(a:nth-child(6))) {grid-template-columns:repeat(6,1fr)}
+.album:has(a:nth-child(5)):not(:has(a:nth-child(6))) a {grid-column:span 2}
+.album:has(a:nth-child(5)):not(:has(a:nth-child(6))) a:nth-child(-n+2) {grid-column:span 3}
+.album:has(a:nth-child(7)) {grid-template-columns:repeat(12,1fr)}
+.album:has(a:nth-child(7)) a {grid-column:span 3}
+.album:has(a:nth-child(7)) a:nth-child(-n+3) {grid-column:span 4}
+.album:not(:has(a:nth-child(3))) {grid-template-columns:repeat(2,1fr)}
+.album a,.photo-link {cursor:zoom-in; overflow:hidden; background:var(--night)}
+.album img {aspect-ratio:3/2; transition:transform .35s}
+.album a:hover img {transform:scale(1.035)}
 .photo-link {display:block; position:relative; width:100%}
-.photo-link svg {position:absolute; bottom:20px; right:20px; color:white}
+.photo-link svg {position:absolute; bottom:16px; right:16px; color:white; background:#04142399; padding:9px; width:40px; height:40px; border-radius:50%}
 .ways h3 {margin-bottom:.5em}
 .wordmark {width:min(270px,75%); margin:2em 0 0 -4px; mix-blend-mode:multiply}
 .ways a + h3 {margin-top:1.1em}
@@ -171,10 +188,14 @@ dialog span {padding:0 18px; font-variant-numeric:tabular-nums}
   .scenes::after {background:linear-gradient(#041423bc, transparent 30%, transparent 62%, #041423da),linear-gradient(90deg,#041423 20%,#041423bb 37%,transparent 73%)}
   h1 {font-size:10.8vw}
   .split {grid-template-columns:1fr}
-  #about figure img {height:auto}
-  #philosophy img {aspect-ratio:1.75; order:2}
+  #about figure img {position:static; height:auto}
+  #about .photo-link {flex:auto}
+  summary {grid-template-columns:18% 8% 1fr 12% 28px}
+  summary small {font-size:14px}
+  #philosophy .photo-link {order:2}
+  #philosophy img {aspect-ratio:1.75}
   .section-head {grid-template-columns:1fr; gap:0}
-  .entry {margin-left:12%; display:block}
+  .entry {margin:1em 0 2em; display:block}
   .entry h3 {margin-bottom:16px}
 }
 @media (max-width:680px) {
@@ -184,6 +205,8 @@ dialog span {padding:0 18px; font-variant-numeric:tabular-nums}
   .scenes .scene {inset:0; width:100%; height:76%; object-position:40% 45%}
   .scenes .scene:nth-child(2) {object-position:56% center}
   .scenes .scene:nth-child(3) {object-position:88% center}
+  .scenes .scene:nth-child(4) {object-position:46% center}
+  .scenes .scene:nth-child(5) {object-position:48% center}
   .scenes::after {background:linear-gradient(#041423eb,transparent 23%,transparent 33%,#0414238f 46%,#041423 76%),linear-gradient(65deg,#041423aa 24%,transparent 60%)}
   .label {font-size:11px; gap:1em; margin-bottom:18px; letter-spacing:.16em}
   .label::before {width:32px}
@@ -202,10 +225,19 @@ dialog span {padding:0 18px; font-variant-numeric:tabular-nums}
   .people img {aspect-ratio:1.1; object-position:50% 25%}
   .section-head {margin-bottom:28px}
   h2 {font-size:clamp(44px,11vw,60px)}
-  summary {grid-template-columns:15% 1fr 22px; font-size:clamp(25px,6.65vw,34px); row-gap:6px; padding:22px 0}
-  summary small {grid-area:2/2; font-size:14px}
-  summary span {font-size:13px}
+  summary {grid-template-columns:25% 1fr 20px; font-size:clamp(24px,6.35vw,34px); gap:6px 4%; padding:20px 0}
+  summary img {grid-area:1/1/3; aspect-ratio:1.1}
+  summary b {grid-area:2/2}
+  summary b small {font-size:13px; margin-top:5px}
+  summary span,summary > small {grid-area:1/2; font-size:12px}
+  summary > small {justify-self:start; margin-left:3.1em; color:var(--text)}
+  summary > small::before {content:"·"; margin-right:.6em}
   summary::after {grid-area:1/3/3; width:20px; height:20px}
+  #archive .album {grid-template-columns:repeat(2,1fr)}
+  #archive .album a {grid-column:span 1}
+  #archive .album a:first-child:nth-last-child(odd) {grid-column:span 2}
+  .gallery span {text-align:center; line-height:1.4}
+  .gallery .circle {flex-shrink:0}
   .entry {margin:0 0 28px 0}
   .email {font-size:7.7vw}
   footer.dark {background-size:78% auto; background-position:right -38px}
@@ -220,6 +252,13 @@ dialog span {padding:0 18px; font-variant-numeric:tabular-nums}
   .label {font-size:10px}
   .bottom {align-items:start; flex-direction:column; gap:10px}
   .credits-link {flex-basis:auto}
+}
+@media (orientation:landscape) and (max-height:520px) {
+  .gallery[open] {grid-template-rows:minmax(0,1fr) auto; gap:4px; padding:8px 68px}
+  .gallery .exit {top:12px; right:12px}
+  .gallery .prev,.gallery .next {position:absolute; top:calc(50% - 22px)}
+  .gallery .prev {left:12px}
+  .gallery .next {right:12px}
 }
 @media (prefers-reduced-motion:reduce) {
   html {scroll-behavior:auto}
