@@ -2,11 +2,48 @@ const header = document.querySelector('header');
 const menu = document.querySelector('.menu');
 const links = [...document.querySelectorAll('nav a')];
 const sections = links.map(link => document.querySelector(link.hash));
+const openMenuLabel = menu.getAttribute('aria-label');
+const languageToggle = document.querySelector('.language-toggle');
+const languageList = document.querySelector('#language-list');
+const productions = [...document.querySelectorAll('#archive details')];
+
+function openLinkedProduction() {
+  const production = productions.find(item => '#' + item.id === location.hash);
+  if (production) production.open = true;
+}
+openLinkedProduction();
+window.addEventListener('hashchange', openLinkedProduction);
+
+function setLanguages(open) {
+  languageList.hidden = !open;
+  languageToggle.setAttribute('aria-expanded', open);
+  if (!open) return;
+  setMenu(false);
+  const top = header.offsetHeight;
+  const middle = (top + innerHeight) / 2;
+  const current = productions.find(item => {
+    if (!item.open) return false;
+    const rect = item.getBoundingClientRect();
+    return rect.top <= middle && rect.bottom > top + 60;
+  });
+  const target = document.querySelector('nav a[aria-current]')?.hash ||
+    sections.find(item => item.getBoundingClientRect().top <= middle && item.getBoundingClientRect().bottom > middle)?.id;
+  for (const link of languageList.querySelectorAll('a')) {
+    link.hash = current ? current.id : target || '';
+  }
+}
+languageToggle.addEventListener('click', () => setLanguages(languageList.hidden));
+languageList.addEventListener('click', () => setLanguages(false));
+function dismissLanguages(event) {
+  if (!languageList.hidden && !event.target.closest('.languages')) setLanguages(false);
+}
+document.addEventListener('focusin', dismissLanguages);
+document.addEventListener('pointerdown', dismissLanguages);
 
 function setMenu(open) {
   header.classList.toggle('open', open);
   menu.setAttribute('aria-expanded', open);
-  menu.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
+  menu.setAttribute('aria-label', open ? menu.dataset.close : openMenuLabel);
 }
 menu.addEventListener('click', () => setMenu(!header.classList.contains('open')));
 header.addEventListener('click', e => {
@@ -18,7 +55,7 @@ document.addEventListener('focusin', e => {
 document.addEventListener('pointerdown', e => {
   if (!header.contains(e.target) && header.classList.contains('open')) setMenu(false);
 });
-window.matchMedia('(max-width: 960px)').addEventListener('change', () => setMenu(false));
+window.matchMedia('(max-width: 1100px)').addEventListener('change', () => setMenu(false));
 
 function markSection() {
   header.classList.toggle('scrolled', window.scrollY > 24);
@@ -43,6 +80,7 @@ const photo = viewer.querySelector('img');
 const albums = [...document.querySelectorAll('#archive details')].map(entry => ({
   id: entry.id,
   title: entry.querySelector('summary em').textContent,
+  label: entry.querySelector('.album').getAttribute('aria-label'),
   links: [...entry.querySelectorAll('.album a')]
 }));
 const featured = albums.find(album => album.id === 'traviata');
@@ -75,7 +113,7 @@ function showPhoto(index) {
 function openGallery(collection, index, syncHero = false) {
   album = collection;
   fromHero = syncHero;
-  viewer.setAttribute('aria-label', album.title + ' photo gallery');
+  viewer.setAttribute('aria-label', album.label);
   showPhoto(index);
   viewer.showModal();
 }
@@ -112,6 +150,13 @@ for (const area of [viewer, hero]) {
   });
 }
 document.addEventListener('keydown', e => {
+  if (!languageList.hidden) {
+    if (e.key === 'Escape') {
+      setLanguages(false);
+      languageToggle.focus();
+    }
+    return;
+  }
   if (header.classList.contains('open')) {
     if (e.key === 'Escape') {
       setMenu(false);

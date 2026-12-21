@@ -7,8 +7,13 @@
   <meta name="description" content="Discover Articulus Children’s Opera in China. Young artists sing, play, design and stage complete adaptations of classic operas.">
   <meta name="theme-color" content="#041423">
   <link rel="icon" href="assets/lyre.svg">
-  <link rel="stylesheet" href="style.css">
-  <script src="main.js" defer></script>
+  <link rel="alternate" hreflang="en" href="index.html">
+  <link rel="alternate" hreflang="de" href="de.html">
+  <link rel="alternate" hreflang="fr" href="fr.html">
+  <link rel="alternate" hreflang="zh-Hans" href="zh.html">
+  <link rel="alternate" hreflang="x-default" href="index.html">
+  <link rel="stylesheet" href="style.css?v=5">
+  <script src="main.js?v=5" defer></script>
 </head>
 <body id="top">
   <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -20,7 +25,7 @@
   <header>
     <div class="bar">
       <a class="brand" href="#top" aria-label="Articulus Children’s Opera home"><img src="assets/lyre.svg" alt="">Articulus</a>
-      <button class="menu" aria-label="Open navigation" aria-expanded="false" aria-controls="navigation"><span></span><span></span></button>
+      <button class="menu" aria-label="Open navigation" data-close="Close navigation" aria-expanded="false" aria-controls="navigation"><span></span><span></span></button>
       <nav id="navigation" aria-label="Main navigation">
         <a href="#about">About Us</a>
         <a href="#team">Our Team</a>
@@ -29,6 +34,18 @@
         <a href="#support">Support Us</a>
         <a class="contact-link" href="#contact">Contact Us <svg class="icon ne" aria-hidden="true"><use href="#arrow"/></svg></a>
       </nav>
+      <div class="languages">
+        <button class="language-toggle" aria-label="Language, English" aria-controls="language-list" aria-expanded="false">
+          <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg>
+          <span>EN</span>
+        </button>
+        <div id="language-list" hidden>
+          <a lang="en" hreflang="en" href="index.html" aria-current="page">English</a>
+          <a lang="de" hreflang="de" href="de.html">Deutsch</a>
+          <a lang="fr" hreflang="fr" href="fr.html">Français</a>
+          <a lang="zh-Hans" hreflang="zh-Hans" href="zh.html">简体中文</a>
+        </div>
+      </div>
     </div>
   </header>
   <main>

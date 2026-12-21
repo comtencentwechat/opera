@@ -45,13 +45,23 @@ header.scrolled,header.open {background:var(--night)}
 .brand {display:inline-flex; align-items:center; gap:.3em; font-size:clamp(36px,3.15vw,55px); letter-spacing:-.043em}
 .brand img {width:1em}
 nav,nav a,.contact-link,.enlarge,.controls,.counter,.bottom,.bottom a,.email,.discover,.text-link,.label,.circle {display:flex; align-items:center}
-nav {gap:clamp(22px,3.1vw,62px); font-size:clamp(14px,1.08vw,18px); font-weight:500}
+nav {margin-left:auto; gap:clamp(16px,2vw,42px); font-size:clamp(14px,1.08vw,18px); font-weight:500}
 nav a {min-height:44px; transition:color .25s,border-color .25s}
 nav a:hover,nav a[aria-current],.bottom a:hover,.enlarge:hover,.email:hover,.discover:hover {color:var(--gold)}
 .contact-link {border:1px solid #ffffffaf; border-radius:2em; gap:1em; padding:.6em 1.4em}
 .contact-link:hover {border-color:var(--gold)}
 .contact-link .icon {width:1.25em; height:1.25em}
 .menu {display:none}
+.languages {position:relative; margin-left:clamp(20px,2.4vw,48px)}
+.language-toggle {display:flex; align-items:center; gap:8px; min-height:44px; font-size:14px; font-weight:500}
+.language-toggle .icon {width:19px; height:19px}
+.language-toggle::after {content:""; width:6px; height:6px; border:solid currentColor; border-width:0 1px 1px 0; transform:translateY(-2px) rotate(45deg)}
+.language-toggle[aria-expanded=true]::after {transform:translateY(2px) rotate(225deg)}
+#language-list {position:absolute; top:calc(100% + 6px); right:0; width:166px; padding:6px; background:var(--night); border:1px solid #ffffff3b; box-shadow:0 12px 32px #0003}
+#language-list a {display:flex; align-items:center; justify-content:space-between; padding:0 14px; min-height:44px; font-size:15px}
+#language-list a[aria-current]::after {content:"✓"}
+.language-toggle:hover,.language-toggle[aria-expanded=true],#language-list a[aria-current] {color:var(--gold)}
+#language-list a:hover,#language-list a:focus-visible {background:#ffffff12}
 
 /* The photograph extends beyond the right edge to place the soloist beside the title. */
 .hero {position:relative; isolation:isolate; display:grid; align-items:center; min-height:clamp(650px,87svh,1060px); padding:calc(var(--bar) + 52px) var(--inset) 132px; overflow:hidden; background:var(--night); color:white; touch-action:pan-y pinch-zoom}
@@ -181,9 +191,10 @@ dialog span {padding:0 18px; font-variant-numeric:tabular-nums}
   .people {grid-template-columns:repeat(2,1fr); gap:48px 6vw}
   .people h3 {font-size:34px}
 }
-@media (max-width:960px) {
+@media (max-width:1100px) {
   :root {--bar:76px}
-  .menu {display:grid; place-content:center; gap:7px; width:48px; height:48px; margin-right:-9px}
+  .languages {margin-left:auto}
+  .menu {order:1; display:grid; place-content:center; gap:7px; width:48px; height:48px; margin:0 -9px 0 16px}
   .menu span {width:29px; height:1px; background:white}
   .open .menu span:first-child {transform:translateY(4px) rotate(45deg)}
   .open .menu span:last-child {transform:translateY(-4px) rotate(-45deg)}
@@ -192,6 +203,8 @@ dialog span {padding:0 18px; font-variant-numeric:tabular-nums}
   nav a {font:32px var(--serif); padding:.3em 0}
   .contact-link {border:none; padding:.3em 0; gap:.3em}
   .contact-link .icon {width:24px}
+}
+@media (max-width:960px) {
   .hero {min-height:clamp(620px,82svh,840px)}
   .scene {left:20%; width:115%; object-position:58% center}
   .scene:nth-child(2) {left:17%; width:100%}
@@ -270,6 +283,33 @@ dialog span {padding:0 18px; font-variant-numeric:tabular-nums}
   .gallery .prev,.gallery .next {position:absolute; top:calc(50% - 22px)}
   .gallery .prev {left:12px}
   .gallery .next {right:12px}
+}
+/* Typography for translated titles and longer captions. */
+html:lang(fr) h1 {font-size:clamp(76px,min(7.7vw,13svh),146px)}
+html:lang(zh) {--serif:Cormorant,"Songti SC","STSong","SimSun",serif}
+html:lang(zh) :is(h1,h2,h3,summary,.statement) {letter-spacing:.015em; line-height:1.24}
+html:lang(zh) h1 {font-size:clamp(72px,min(7vw,12svh),140px); letter-spacing:.04em}
+html:lang(zh) i,html:lang(zh) em {font-style:normal}
+html:lang(zh) p:not(.label) {line-height:1.9}
+html:lang(zh) .label {letter-spacing:.15em}
+html:lang(zh) .people h3 {letter-spacing:-.04em}
+html:lang(de) .people p,html:lang(de) .entry p {hyphens:auto; hyphenate-limit-chars:10 5 4; overflow-wrap:anywhere}
+@media (max-width:960px) {
+  html:lang(fr) h1 {font-size:9.5vw}
+  html:lang(zh) h1 {font-size:8.5vw}
+}
+@media (max-width:680px) {
+  html:lang(fr) h1 {font-size:min(14vw,84px)}
+  html:lang(zh) h1 {font-size:min(13vw,78px)}
+  .hero .label {letter-spacing:.13em}
+  .text-link {max-width:100%; gap:1em}
+  .text-link .icon {flex-shrink:0}
+  .gallery .controls {max-width:100%}
+  .gallery span {padding-inline:6px}
+}
+@media (max-width:370px) {
+  .brand {font-size:28px}
+  .menu {margin-left:8px}
 }
 @media (prefers-reduced-motion:reduce) {
   html {scroll-behavior:auto}
