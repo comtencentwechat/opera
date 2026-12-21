@@ -103,10 +103,15 @@ figcaption {display:flex; align-items:baseline; gap:.7em; margin-top:.6em; font:
 figcaption span {font:14px DM,sans-serif; color:var(--text)}
 .section-head {margin-bottom:3em}
 .people {display:grid; grid-template-columns:repeat(4,1fr); gap:2.1vw; font-size:clamp(15px,1.04vw,18px)}
+@supports (grid-template-rows:subgrid) {
+  @media (min-width:681px) {
+    .people article {display:grid; grid-row:span 4; grid-template-rows:subgrid; row-gap:0}
+  }
+}
 .people img {aspect-ratio:4/4.7; margin-bottom:1.5em; filter:grayscale(100%)}
 .people article:first-child img {object-position:50% top}
-.people h3 {font-size:clamp(25px,2.1vw,38px)}
-.role {color:var(--brass); font-weight:500; margin-top:.6em}
+.people h3 {font-size:clamp(25px,2.1vw,38px); text-wrap:balance}
+.role {color:var(--brass); font-weight:500; margin-top:.6em; text-wrap:balance}
 .dark,dialog {background:var(--night); color:#e7edf1}
 .dark h2:not(.label) {color:white}
 #philosophy .split {align-items:center}
@@ -134,6 +139,12 @@ summary span,summary:hover,details[open] summary {color:var(--brass)}
 .album:not(:has(a:nth-child(3))) {grid-template-columns:repeat(2,1fr)}
 .album a,.photo-link {cursor:zoom-in; overflow:hidden; background:var(--night)}
 .album img {aspect-ratio:3/2; transition:transform .35s}
+.album .portrait img {aspect-ratio:2/3}
+@media (min-width:681px) {
+  #snow-white .album a {grid-column:span 4}
+  #snow-white .album .portrait {grid-column:span 2; position:relative}
+  #snow-white .portrait img {position:absolute; inset:0; height:100%}
+}
 .album a:hover img {transform:scale(1.035)}
 .photo-link {display:block; position:relative; width:100%}
 .photo-link svg {position:absolute; bottom:16px; right:16px; color:white; background:#04142399; padding:9px; width:40px; height:40px; border-radius:50%}
